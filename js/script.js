@@ -7,6 +7,8 @@ let btn = document.querySelector('#botao')
 //Referencia a lista
 let lista = document.querySelector('#lista')
 //console.log(lista)
+//Card
+let card = document.querySelector('.card')
 
 let tarefas = [
     'Jogar GTA5',
@@ -16,7 +18,67 @@ let tarefas = [
     'Ler um Livro'
 ];
 
+//Adcionar um evento de click no botão
+btn.onclick = function(){
+    //Limpando as msg de error
+    limparSpan()
+    //Capturando o valor digitado pelo usuario
+    let novaTarefa = input.value
+    if (novaTarefa !== ''){
+        //atualizando o array de tarefas
+        tarefas.push(novaTarefa)
+        //executando a função para redenrizar as tarefas
+        renderizarTarefas()
+
+        //Limpando a barra de adcionar tarefa
+        input.value = ''
+    }else{
+        //Limpando as msg de error
+        //limparSpan()
+        //Adcionando um aviso ao usuário
+        //let card = document.querySelector('.card')
+        let span = document.createElement('span')
+
+        let msg = document.createTextNode('Você deve digitar uma tarefa!')
+        //Adcionando o texto na span
+        span.appendChild(msg)
+        span.setAttribute('class', 'alert alert-warning')
+        //Adcionando a span no card
+        card.appendChild(span)
+    }
+}
+
+//Função para tirar as msgs de error!
+function limparSpan(){
+    let spans = document.querySelectorAll('span')
+    //let card = document.querySelector('.card')
+
+    for(let i = 0; i < spans.length; i++){
+        card.removeChild(spans[i])
+    }
+}
+
+/*
+lista.onclick = function excluirItem(){
+    let item = document.querySelectorAll('li')
+    console.log(item)
+}
+*/
+function excluirItem(tar){
+    //Remover a tarefa do array
+    tarefas.splice(tarefas.indexOf(tar.textContent), 1)
+    //Reenderizar a lista
+    renderizarTarefas()
+    //Testando
+    console.log(tar.textContent)
+
+}
+
+
 function renderizarTarefas(){
+    //Limpar a lista antes de renderizar novamente
+    lista.innerHTML = ''
+
     for(tarefa of tarefas){
         //console.log(tarefa)
 
@@ -24,6 +86,11 @@ function renderizarTarefas(){
         let itemLista = document.createElement('li')
         //adcionar classes ni item da lista
         itemLista.setAttribute('class', 'list-group-item list-group-item-action')
+
+        //Adcionando função no click
+        itemLista.onclick = function(){
+            excluirItem(this)
+        }
         //criar um texto
         let itemTexto = document.createTextNode(tarefa)
         //Adcionar o texto na lista 
