@@ -10,18 +10,13 @@ let lista = document.querySelector('#lista')
 //Card
 let card = document.querySelector('.card')
 
-let tarefas = [
-    'Jogar GTA5',
-    'Estudar Python',
-    'Estudar JavaScript',
-    'Ver um filme',
-    'Ler um Livro'
-];
+let tarefas = JSON.parse(localStorage.getItem('tarefas')) || [];
 
 //Adcionar um evento de click no botão
 btn.onclick = function(){
     //Limpando as msg de error
     limparSpan()
+
     //Capturando o valor digitado pelo usuario
     let novaTarefa = input.value
     if (novaTarefa !== ''){
@@ -32,6 +27,9 @@ btn.onclick = function(){
 
         //Limpando a barra de adcionar tarefa
         input.value = ''
+
+        //Salvador dados
+        salvaDadosNoStorege()
     }else{
         //Limpando as msg de error
         //limparSpan()
@@ -58,19 +56,16 @@ function limparSpan(){
     }
 }
 
-/*
-lista.onclick = function excluirItem(){
-    let item = document.querySelectorAll('li')
-    console.log(item)
-}
-*/
+
 function excluirItem(tar){
     //Remover a tarefa do array
     tarefas.splice(tarefas.indexOf(tar.textContent), 1)
     //Reenderizar a lista
     renderizarTarefas()
-    //Testando
-    console.log(tar.textContent)
+
+    //Salvador dados
+    salvaDadosNoStorege()
+   // console.log(tar.textContent)
 
 }
 
@@ -101,8 +96,15 @@ function renderizarTarefas(){
     }
 }
 
+function salvaDadosNoStorege(){
+    localStorage.setItem('tarefas', JSON.stringify(tarefas))
+}
+
 //Executando a função para redenrizar as tarefas
 renderizarTarefas();
+
+//console.log(tarefas)
+//console.log(JSON.stringify(tarefas))
 /*
 
 <li class="list-group-item list-group-item-action">Jogar GTA5</li>
